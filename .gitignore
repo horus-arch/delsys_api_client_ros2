@@ -1,0 +1,12 @@
+build/
+install/
+log/
+__pycache__/
+performance_results/
+# Your own settings, and the key and the licence of Delsys, never belong here.
+my_*.yaml
+*.lic
+*.key
+*key*.txt
+*licen[cs]e*.txt
+*licen[cs]e*.xml

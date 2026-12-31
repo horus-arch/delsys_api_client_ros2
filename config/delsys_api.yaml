@@ -1,0 +1,48 @@
+# The parameters of the node. Copy this file, and write your own sensors into the copy. Every parameter is here
+# with its default. The node reads them in the step `configure`.
+# Keep the decimal point where there is one: 30.0, not 30. ROS does not start the node without it.
+# More about each one: parameters/delsys_api_parameters.yaml, or `ros2 param describe /sensors/delsys_api <parameter>`.
+/**:
+  ros__parameters:
+    # --- the files of Delsys: only their names. Never write the key or the licence into this file ---
+    api_folder: ~/delsys/bridge    # what tools/build_bridge.sh of delsys_api_client has made
+    key_file: ~/delsys/key.txt
+    license_file: ~/delsys/license.txt
+
+    # --- the sensors: a name for each, any name, and its block under that name ---
+    sensors: [right_thigh, right_shank]
+    right_thigh:
+      number: 0                    # the one that it was paired with: delsys_api_monitor shows it
+      mode: ""                     # what it measures: a text that delsys_api_monitor shows; "": as it is
+      muscles: [""]                # one for each EMG channel, as [right_rectus_femoris]; "": the name of the sensor
+      segment: ""                  # the part of the body, as right_upper_leg; "": the name of the sensor
+      frame: ""                    # name of its axes; "": delsys_api_right_thigh
+    right_shank:
+      number: 0
+      mode: ""
+      muscles: [""]
+      segment: ""
+      frame: ""
+
+    # --- the topics ---
+    publish_together: true         # false: each sensor has its own topics, ~/<name>/emg and ~/<name>/inertial
+    publish_inertial: true         # also what the inertial sensors measure
+
+    # --- the base ---
+    connect_timeout: 30.0          # longest wait while the library of Delsys looks for the sensors [s]
+    lost_timeout: 1.0              # a sensor is lost after so long without data [s]
+    critical: [all]                # what must work: [all], [none], or the names of some sensors
+    reconnect_attempts: 0          # only with critical [none]: so often it connects to a lost base again
+    time_source: estimate          # time of the messages: estimate (when it was measured) or arrival
+
+    # --- the orientation ---
+    filter: vqf                    # vqf, complementary or none
+    magnetometer: false            # only for vqf: heading from the magnetometer, if the mode has one
+
+    # --- the calibration ---
+    calibration_duration: 3.0      # how long ~/calibrate_imu measures, with all sensors still [s]
+    calibrate_imu_at_connect: false  # true: also by itself in the step configure
+
+    # --- /diagnostics ---
+    diagnostics_period: 1.0        # time between two messages, 1.0 to 10.0 [s]; a loss is looked for at the same time
+    low_data: 0.8                  # a warning when less than this part of the data arrives
